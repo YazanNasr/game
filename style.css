@@ -1,0 +1,104 @@
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("assets/fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #16163d;
+}
+
+main {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.scoreboard {
+  --ink: #111331;
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  color: white;
+  font: min(1.42vw, 2.85vh) "Press Start 2P", monospace;
+  text-transform: uppercase;
+  filter: drop-shadow(0 .25em 0 #20144080);
+}
+
+.team {
+  --shape: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+  width: 8.5em;
+  height: 2.9em;
+  background: var(--ink);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  clip-path: var(--shape);
+  text-shadow: 0 .13em #17113580;
+}
+
+.team::before {
+  content: "";
+  position: absolute;
+  inset: .18em;
+  clip-path: var(--shape);
+  z-index: -1;
+  background:
+    linear-gradient(#fff6 0 8%, transparent 8% 50%, #230e501c 50% 90%, #27083f55 90%),
+    repeating-linear-gradient(var(--angle), #fff5 0 .28em, transparent .28em .65em) var(--edge) / 2em 100% no-repeat,
+    var(--color);
+}
+
+.red {
+  --color: #fa404e;
+  --angle: 66deg;
+  --edge: left;
+  padding-left: 1.55em;
+  margin-right: -.45em;
+}
+
+.blue {
+  --shape: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+  --color: #167cf8;
+  --angle: -66deg;
+  --edge: right;
+  padding-right: 1.55em;
+  margin-left: -.45em;
+}
+
+output {
+  z-index: 1;
+  font-size: 1.83em;
+  padding: .54em .56em .43em .65em;
+  text-shadow: 0 .08em #898ebd;
+  border: .13em solid var(--ink);
+  background: linear-gradient(#494b76 0 7%, #29294d 7% 50%, #202043 50% 93%, #181831 93%);
+  clip-path: polygon(6% 0,94% 0,100% 13%,100% 87%,94% 100%,6% 100%,0 87%,0 13%);
+}
+
+output span {
+  color: #fdd45f;
+  text-shadow: none;
+  font-size: .72em;
+  vertical-align: .12em;
+  margin: 0 .25em;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .scoreboard { font-size: min(2.65vw, 2.4vh); }
+}
